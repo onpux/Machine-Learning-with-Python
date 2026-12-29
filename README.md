@@ -15,3 +15,24 @@ This project demonstrates core machine learning techniques using Python and popu
 ---
 
 Perfect for learning, teaching, and demonstrating machine learning concepts in Python. You can adapt and expand these projects to fit your own datasets and research interests.
+
+## Security model and decisions
+
+This is a static educational showcase. Its current charts use illustrative
+values in browser-side code and do not train or evaluate models. D3.js is loaded
+from the exact `7.9.0` CDN artifact with an SRI hash instead of the mutable
+`d3.v7` alias. A meta CSP allows the pinned CDN and same-origin assets; external
+links opened in new tabs use `rel="noopener noreferrer"`.
+
+A CDN is retained instead of adding a package manager/build pipeline to this
+small static demo. No user-provided HTML, dataset upload, or model execution is
+currently supported. The visualizations are not validated medical, financial,
+or scientific predictions, and external providers can observe visits.
+
+## Verification
+
+Open `index.html` in a browser and run the static security regression check:
+
+```bash
+python -m unittest discover -s tests -v
+```

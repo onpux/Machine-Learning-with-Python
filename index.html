@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'">
   <title>Machine Learning with Python - Desert Theme</title>
   <link rel="stylesheet" href="ml_desert.css">
-  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 </head>
 <body>
   <canvas id="desert-sun"></canvas>
@@ -19,7 +20,7 @@
       <h2>Project 1: Respiratory Disease Classifier</h2>
       <p>Decision tree-based classification system for respiratory diseases using symptom input.</p>
       <ul class="project-files">
-        <li><b>Training Data:</b> <a href="https://data.mendeley.com/datasets/6j9r8p8b8c/1" target="_blank"><code>respiratory_diseases.csv</code></a></li>
+        <li><b>Training Data:</b> <a href="https://data.mendeley.com/datasets/6j9r8p8b8c/1" target="_blank" rel="noopener noreferrer"><code>respiratory_diseases.csv</code></a></li>
         <li><b>Trained Model:</b> <a href="#" title="Simulated file"><code>respiratory_classifier.joblib</code></a></li>
         <li><b>Notebook:</b> <a href="#" title="Simulated file"><code>respiratory_classifier.ipynb</code></a></li>
       </ul>
@@ -29,7 +30,7 @@
       <h2>Project 2: Housing Cost Regression in Bogotá</h2>
       <p>Predicting price per m² based on neighborhood, size, and proximity to transport.</p>
       <ul class="project-files">
-        <li><b>Clean Data:</b> <a href="https://docs.google.com/spreadsheets/d/1w6QwQwQwQwQwQwQwQwQwQwQwQwQwQwQ/export?format=csv" target="_blank"><code>bogota_housing.csv</code></a></li>
+        <li><b>Clean Data:</b> <a href="https://docs.google.com/spreadsheets/d/1w6QwQwQwQwQwQwQwQwQwQwQwQwQwQwQ/export?format=csv" target="_blank" rel="noopener noreferrer"><code>bogota_housing.csv</code></a></li>
         <li><b>Preprocessed Arrays:</b> <a href="#" title="Simulated file"><code>housing_features.npy</code></a></li>
         <li><b>Pipeline Script:</b> <a href="#" title="Simulated file"><code>housing_regression.py</code></a></li>
         <li><b>Notebook:</b> <a href="#" title="Simulated file"><code>housing_regression.ipynb</code></a></li>
@@ -40,7 +41,7 @@
       <h2>Project 3: User Clustering by Shopping Behavior</h2>
       <p>Segmentation of online food consumers using clustering algorithms.</p>
       <ul class="project-files">
-        <li><b>Transactions:</b> <a href="https://www.kaggle.com/datasets/carrie1/ecommerce-data" target="_blank"><code>transactions.csv</code></a></li>
+        <li><b>Transactions:</b> <a href="https://www.kaggle.com/datasets/carrie1/ecommerce-data" target="_blank" rel="noopener noreferrer"><code>transactions.csv</code></a></li>
         <li><b>Clustering Model:</b> <a href="#" title="Simulated file"><code>user_clusters.joblib</code></a></li>
         <li><b>Notebook:</b> <a href="#" title="Simulated file"><code>user_clustering.ipynb</code></a></li>
       </ul>
