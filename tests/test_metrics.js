@@ -72,6 +72,18 @@ test("zero predicted-positive and predicted-negative denominators stay finite", 
   }
 });
 
+test("ROC points are monotonic in both axes and remain inside the unit square", () => {
+  const result = evaluateBinary([0.9, 0.6, 0.3], [0.8, 0.5, 0.1], 0.5);
+  result.roc.forEach((point, index) => {
+    assert.ok(point.fpr >= 0 && point.fpr <= 1);
+    assert.ok(point.tpr >= 0 && point.tpr <= 1);
+    if (index) {
+      assert.ok(point.fpr >= result.roc[index - 1].fpr);
+      assert.ok(point.tpr >= result.roc[index - 1].tpr);
+    }
+  });
+});
+
 test("invalid thresholds and scores are rejected", () => {
   assert.throws(() => evaluateBinary([0.5], [0.4], -0.1), /Threshold/);
   assert.throws(() => parseScores("NaN"), /finite numbers/);
