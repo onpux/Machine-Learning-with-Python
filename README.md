@@ -36,3 +36,7 @@ Open `index.html` in a browser and run the static security regression check:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+The three security tests inspect HTML markup and security attributes only. They
+do not test chart rendering, model evaluation, user interaction, keyboard
+behavior, or CSP enforcement in a browser.
