@@ -1,9 +1,10 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   background: linear-gradient(180deg, #ffe082 0%, #ffe0b2 100%);
   min-height: 100vh;
+  color: #3e2723;
   overflow-x: hidden;
 }
 #desert-sun {
@@ -50,6 +51,116 @@ body {
 .project:hover {
   box-shadow: 0 8px 32px #a67c0055, 0 2px 0 #fff3;
 }
+.eyebrow {
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+.metric-grid label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+.metric-grid input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem;
+  border: 1px solid #a67c00;
+  border-radius: 0.5rem;
+  background: #fffde7;
+}
+.metric-grid button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #6d4c00;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.error {
+  min-height: 1.25rem;
+  color: #8a2e1b;
+  font-weight: 700;
+}
+.results-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(220px, 0.8fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.confusion {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 253, 231, 0.75);
+}
+.confusion caption,
+.roc-wrap h3 {
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #6d4c00;
+}
+.confusion th,
+.confusion td {
+  border: 1px solid #b28a2b;
+  padding: 0.55rem;
+  text-align: center;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+.metrics div {
+  padding: 0.55rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 253, 231, 0.75);
+}
+.metrics dt {
+  font-size: 0.78rem;
+  color: #6d4c00;
+}
+.metrics dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.roc-wrap {
+  margin-top: 1.25rem;
+}
+#roc-chart {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  background: #fffde7;
+  border-radius: 0.75rem;
+}
+#roc-chart .axis,
+#roc-chart .chance,
+#roc-chart .tick,
+#roc-chart .roc {
+  fill: none;
+  stroke: #6d4c00;
+  stroke-width: 1;
+}
+#roc-chart .chance {
+  stroke-dasharray: 5 5;
+  opacity: 0.6;
+}
+#roc-chart .roc {
+  stroke: #b44c00;
+  stroke-width: 3;
+}
 .project h2 {
   color: #ffb300;
   margin-bottom: 0.7rem;
@@ -82,9 +193,24 @@ footer {
 }
 @media (max-width: 700px) {
   .container {
+    width: 100%;
+    box-sizing: border-box;
     padding: 0 0.5rem;
   }
   .project {
+    box-sizing: border-box;
+    width: 100%;
     padding: 1.2rem 0.7rem 1rem 0.7rem;
+  }
+  .metric-grid,
+  .results-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .confusion {
+    display: block;
+    overflow-x: auto;
   }
 }

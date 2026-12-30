@@ -1,55 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Machine Learning with Python - Desert Theme</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Binary Classification Lab</title>
   <link rel="stylesheet" href="ml_desert.css">
-  <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-  <canvas id="desert-sun"></canvas>
+  <canvas id="desert-sun" aria-hidden="true"></canvas>
   <header class="main-header">
-    <h1>Machine Learning with Python</h1>
-    <p class="subtitle">Predictive Modeling, Classification, Regression & Clustering</p>
+    <p class="eyebrow">Machine Learning with Python</p>
+    <h1>Binary Classification Lab</h1>
+    <p class="subtitle">Threshold, confusion matrix, discrimination, and honest limitations.</p>
   </header>
   <main class="container">
-    <!-- Projects will be inserted here -->
-    <section class="project" id="project1">
-      <h2>Project 1: Respiratory Disease Classifier</h2>
-      <p>Decision tree-based classification system for respiratory diseases using symptom input.</p>
-      <ul class="project-files">
-        <li><b>Training Data:</b> <a href="https://data.mendeley.com/datasets/6j9r8p8b8c/1" target="_blank"><code>respiratory_diseases.csv</code></a></li>
-        <li><b>Trained Model:</b> <a href="#" title="Simulated file"><code>respiratory_classifier.joblib</code></a></li>
-        <li><b>Notebook:</b> <a href="#" title="Simulated file"><code>respiratory_classifier.ipynb</code></a></li>
-      </ul>
-      <div id="viz1"></div>
+    <section class="project" aria-labelledby="metric-title">
+      <h2 id="metric-title">Evaluate a binary classifier</h2>
+      <p>Enter held-out predictions and their true labels. Positive scores are values for true-positive or false-negative examples; negative scores are values for true-negative or false-positive examples.</p>
+      <div class="metric-grid">
+        <label>Positive scores (comma separated)
+          <input id="positive-scores" type="text" value="0.91, 0.84, 0.72, 0.68, 0.42, 0.38" inputmode="decimal">
+        </label>
+        <label>Negative scores (comma separated)
+          <input id="negative-scores" type="text" value="0.87, 0.64, 0.55, 0.31, 0.22, 0.12" inputmode="decimal">
+        </label>
+        <label>Decision threshold
+          <input id="threshold" type="number" min="0" max="1" step="0.01" value="0.5">
+        </label>
+        <button id="evaluate" type="button">Evaluate</button>
+      </div>
+      <p id="metric-error" class="error" role="alert"></p>
+      <div class="results-layout">
+        <table class="confusion" aria-label="Confusion matrix">
+          <caption>Confusion matrix</caption>
+          <tbody>
+            <tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr>
+            <tr><th>Actual positive</th><td id="tp">-</td><td id="fn">-</td></tr>
+            <tr><th>Actual negative</th><td id="fp">-</td><td id="tn">-</td></tr>
+          </tbody>
+        </table>
+        <dl id="metrics" class="metrics">
+          <div><dt>Accuracy</dt><dd id="accuracy">-</dd></div>
+          <div><dt>Precision</dt><dd id="precision">-</dd></div>
+          <div><dt>Recall / TPR</dt><dd id="recall">-</dd></div>
+          <div><dt>Specificity</dt><dd id="specificity">-</dd></div>
+          <div><dt>F1</dt><dd id="f1">-</dd></div>
+          <div><dt>ROC AUC</dt><dd id="auc">-</dd></div>
+        </dl>
+      </div>
+      <div class="roc-wrap">
+        <h3>ROC curve</h3>
+        <svg id="roc-chart" viewBox="0 0 320 220" role="img" aria-label="Receiver operating characteristic curve"></svg>
+      </div>
     </section>
-    <section class="project" id="project2">
-      <h2>Project 2: Housing Cost Regression in Bogotá</h2>
-      <p>Predicting price per m² based on neighborhood, size, and proximity to transport.</p>
-      <ul class="project-files">
-        <li><b>Clean Data:</b> <a href="https://docs.google.com/spreadsheets/d/1w6QwQwQwQwQwQwQwQwQwQwQwQwQwQwQ/export?format=csv" target="_blank"><code>bogota_housing.csv</code></a></li>
-        <li><b>Preprocessed Arrays:</b> <a href="#" title="Simulated file"><code>housing_features.npy</code></a></li>
-        <li><b>Pipeline Script:</b> <a href="#" title="Simulated file"><code>housing_regression.py</code></a></li>
-        <li><b>Notebook:</b> <a href="#" title="Simulated file"><code>housing_regression.ipynb</code></a></li>
+    <section class="project">
+      <h2>Limits of this browser demo</h2>
+      <ul>
+        <li>Scores are entered manually; this page does not train or load a model.</li>
+        <li>A single accuracy can hide poor performance on underrepresented classes.</li>
+        <li>Threshold selection should use held-out or cross-validated data, not test-set tuning.</li>
+        <li>ROC AUC summarizes ranking across thresholds, not calibration or clinical usefulness.</li>
       </ul>
-      <div id="viz2"></div>
-    </section>
-    <section class="project" id="project3">
-      <h2>Project 3: User Clustering by Shopping Behavior</h2>
-      <p>Segmentation of online food consumers using clustering algorithms.</p>
-      <ul class="project-files">
-        <li><b>Transactions:</b> <a href="https://www.kaggle.com/datasets/carrie1/ecommerce-data" target="_blank"><code>transactions.csv</code></a></li>
-        <li><b>Clustering Model:</b> <a href="#" title="Simulated file"><code>user_clusters.joblib</code></a></li>
-        <li><b>Notebook:</b> <a href="#" title="Simulated file"><code>user_clustering.ipynb</code></a></li>
-      </ul>
-      <div id="viz3"></div>
     </section>
   </main>
-  <footer>
-    <p>&copy; 2025 Machine Learning with Python. Desert yellow theme with animated sun.</p>
-  </footer>
+  <footer><p>Local-only educational binary classification tools.</p></footer>
   <script src="ml_desert.js"></script>
 </body>
 </html>
