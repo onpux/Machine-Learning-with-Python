@@ -1,0 +1,20 @@
+name: phase2-validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run numeric metric tests
+        run: node --test tests/test_metrics.js
+      - name: Run Python static tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
